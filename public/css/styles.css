@@ -1,5 +1,23 @@
 /* Calico Media marketing site */
 
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/inter-latin-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/inter-latin-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   --ink: #1f1a17;
   --ink-soft: #5b524c;
@@ -228,6 +246,87 @@ img {
   padding: 10px 20px;
 }
 
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.nav-toggle:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.site-header--home .nav-toggle {
+  color: var(--white);
+}
+
+.nav-toggle-box {
+  position: relative;
+  width: 22px;
+  height: 16px;
+}
+
+.nav-toggle-bar {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.nav-toggle-bar:nth-child(1) {
+  top: 0;
+}
+
+.nav-toggle-bar:nth-child(2) {
+  top: 7px;
+}
+
+.nav-toggle-bar:nth-child(3) {
+  top: 14px;
+}
+
+.site-header.is-open .nav-toggle-bar:nth-child(1),
+.site-header.is-open .nav-toggle-bar:nth-child(3) {
+  top: 7px;
+}
+
+.site-header.is-open .nav-toggle-bar:nth-child(1) {
+  transform: rotate(45deg);
+}
+
+.site-header.is-open .nav-toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.site-header.is-open .nav-toggle-bar:nth-child(3) {
+  transform: rotate(-45deg);
+}
+
+.nav-toggle-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* Home hero */
 
 .hero {
@@ -264,6 +363,7 @@ img {
 
 .hero-image {
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: var(--radius);
@@ -397,6 +497,7 @@ img {
 .feature-media img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: var(--radius);
@@ -406,7 +507,7 @@ img {
 
 .playbook-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 28px;
 }
 
@@ -428,6 +529,7 @@ img {
 .card img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 10;
   object-fit: cover;
 }
@@ -477,6 +579,7 @@ img {
 .cta-band img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 21 / 8;
   object-fit: cover;
 }
@@ -767,54 +870,83 @@ img {
   }
 }
 
-/* Home nav is nowrap with min-width: 0, so links shrink and paint
-   on top of each other once the row is narrower than its text.
-   On tablet, center the logo and let the links wrap in a centered row. */
+/* At 1024px and below the link row is replaced by a hamburger.
+   The menu stays closed until the button sets .is-open. */
 @media (max-width: 1024px) {
+  .site-header .container,
   .site-header--home .container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    row-gap: 0;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .site-header nav {
+    display: none;
+    flex-basis: 100%;
+    width: 100%;
+  }
+
+  .site-header.is-open nav {
+    display: block;
+  }
+
+  .site-header .nav-links,
+  .site-header--home .nav-links {
     flex-direction: column;
     flex-wrap: wrap;
     align-items: center;
-    row-gap: 32px;
-    padding-bottom: 16px;
-  }
-
-  .site-header--home nav {
-    flex: 1 1 100%;
+    justify-content: flex-start;
+    gap: 4px;
     width: 100%;
+    padding: 8px 0 20px;
   }
 
-  .site-header--home .nav-links {
-    flex-wrap: wrap;
-    justify-content: space-evenly;
-    width: 100%;
-    row-gap: 12px;
-    column-gap: 12px;
-  }
-
-  .site-header--home .nav-links li {
-    flex-shrink: 0;
-    min-width: max-content;
-  }
-
-  .site-header--home .nav-links a {
-    padding: 10px 6px;
-    font-size: 20px;
-    font-weight: 600;
-  }
-
+  .site-header .nav-links li,
+  .site-header--home .nav-links li,
   .site-header--home .nav-links li:last-child {
-    flex-basis: 100%;
-    display: flex;
-    justify-content: center;
-    margin-top: 20px;
+    flex-basis: auto;
+    width: auto;
+    min-width: 0;
+    margin-top: 0;
+    display: block;
+    text-align: center;
   }
 
+  .site-header .nav-links a,
+  .site-header--home .nav-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 16px;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.3;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .site-header .nav-links .btn,
   .site-header--home .nav-links .btn {
-    margin-left: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-height: 44px;
+    margin: 12px 0 0;
     padding: 12px 26px;
-    font-size: 20px;
+    color: var(--white);
+    font-size: 16px;
     font-weight: 700;
+    white-space: nowrap;
   }
 
   .hero {
@@ -845,45 +977,45 @@ img {
     padding-bottom: 32px;
   }
 
-  .site-header--home ~ .site-footer {
+  .site-footer {
     margin-top: 48px;
   }
 
-  .site-header--home ~ .site-footer .footer-grid {
+  .site-footer .footer-grid {
     grid-template-columns: 1fr 1fr;
     justify-items: center;
     text-align: center;
     gap: 48px 32px;
   }
 
-  .site-header--home ~ .site-footer .logo {
+  .site-footer .logo {
     width: fit-content;
     margin-left: auto;
     margin-right: auto;
   }
 
-  .site-header--home ~ .site-footer h4 {
+  .site-footer h4 {
     font-size: 18px;
     margin-bottom: 16px;
   }
 
-  .site-header--home ~ .site-footer li {
+  .site-footer li {
     margin-bottom: 12px;
   }
 
-  .site-header--home ~ .site-footer li a {
+  .site-footer li a {
     font-size: 18px;
     font-weight: 500;
   }
 
-  .site-header--home ~ .site-footer .footer-grid p,
-  .site-header--home ~ .site-footer .footer-bottom p {
+  .site-footer .footer-grid p,
+  .site-footer .footer-bottom p {
     font-size: 18px;
     font-weight: 400;
     line-height: 1.6;
   }
 
-  .site-header--home ~ .site-footer .footer-bottom {
+  .site-footer .footer-bottom {
     text-align: center;
     margin-top: 40px;
   }
@@ -912,10 +1044,6 @@ img {
     order: 0;
   }
 
-  .playbook-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .card-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -933,10 +1061,6 @@ img {
 @media (max-width: 480px) {
   h1 {
     font-size: 34px;
-  }
-
-  .playbook-grid {
-    grid-template-columns: 1fr;
   }
 
   .card-grid {
@@ -963,13 +1087,8 @@ img {
     padding-bottom: 64px;
   }
 
-  .site-header--home ~ .site-footer {
+  .site-footer {
     margin-top: 96px;
-  }
-
-  .site-header--home .container {
-    row-gap: 32px;
-    padding-bottom: 16px;
   }
 
   .hero {
@@ -981,77 +1100,34 @@ img {
     margin-top: 32px;
   }
 
-  .site-header--home .nav-links {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    justify-items: center;
-    align-items: center;
-    column-gap: 12px;
-    row-gap: 24px;
-    width: 100%;
-  }
-
-  .site-header--home .nav-links li {
-    min-width: 0;
-    width: 100%;
-  }
-
-  .site-header--home .nav-links a {
-    font-size: 20px;
-    font-weight: 600;
-    line-height: 1.25;
-    min-height: 44px;
-    padding: 8px 4px;
-    text-align: center;
-    white-space: normal;
-  }
-
-  .site-header--home .nav-links li:last-child {
-    flex-basis: auto;
-    display: block;
-    grid-column: 1 / -1;
-    margin-top: 8px;
-    text-align: center;
-  }
-
-  .site-header--home .nav-links .btn {
-    display: inline-block;
-    width: auto;
-    min-height: 0;
-    padding: 12px 26px;
-    font-size: 20px;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-
-  .site-header--home ~ .site-footer .footer-grid {
+  .site-footer .footer-grid {
     grid-template-columns: 1fr;
     justify-items: center;
     text-align: center;
     gap: 40px;
   }
 
-  .site-header--home ~ .site-footer .logo {
+  .site-footer .logo {
     width: fit-content;
     margin-left: auto;
     margin-right: auto;
   }
 
-  .site-header--home ~ .site-footer h4 {
+  .site-footer h4 {
     font-size: 18px;
     margin-bottom: 12px;
   }
 
-  .site-header--home ~ .site-footer li {
+  .site-footer li {
     margin-bottom: 14px;
   }
 
-  .site-header--home ~ .site-footer li a {
+  .site-footer li a {
     font-size: 18px;
     font-weight: 400;
   }
 
-  .site-header--home ~ .site-footer .footer-bottom {
+  .site-footer .footer-bottom {
     text-align: center;
     margin-top: 48px;
   }
